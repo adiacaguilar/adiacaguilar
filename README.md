@@ -10,26 +10,30 @@
 **AI Systems Architect & Engineering Leader**: autonomous agents, model orchestration, AI
 infrastructure and reliability engineering, grounded in safety-critical systems engineering.
 
-My background is **automotive system and functional safety**: I work as a System Safety
-Architect at Volvo Cars, where a system is only acceptable if its failure behaviour is understood,
-bounded and verified. I bring the same discipline to AI. I design AI systems around the properties
-that have to hold however capable the model is: bounded execution, contained failures, measurable
-quality and reproducible results.
+My background is **automotive functional and system safety**. I am a Functional Safety Manager at
+Sigma Embedded Engineering, working as System Safety Manager at Volvo Trucks. Before that I was a
+System Safety Architect and Engineer at Volvo Cars, and I founded Diwö. In safety engineering, a
+system is acceptable only once its failure behaviour is understood, bounded and verified. I bring
+the same discipline to AI: I design systems around the properties that must hold however capable
+the model is, namely bounded execution, contained failures, measurable quality and reproducible
+results.
+
+**Education:** BSc Industrial Engineering, Chalmers University of Technology and Universidad Americana (UAM).
 
 ## Projects
 
 Five independently usable Python projects designed as layers of one AI platform
 ([how they fit together](PORTFOLIO_ARCHITECTURE.md)).
-All are pre-alpha (v0.1.0) with strict typing, CI on Python 3.12/3.13, CodeQL, and documented
-architecture that separates what is implemented from what is planned.
+All are pre-alpha, with strict typing, 100% branch-covered tests, CI on Python 3.12/3.13, CodeQL,
+and documented architecture that separates what is implemented from what is planned.
 
 | Project | What it does |
 |---|---|
-| [**Autonomous-Agent-Runtime**](https://github.com/adiacaguilar/Autonomous-Agent-Runtime) | Execution kernel for tool-using agents: lifecycle state machine, step / wall-clock / error budgets enforced outside the policy, validated tool arguments, cancellation, auditable event log |
-| [**Unified-AI-Platform**](https://github.com/adiacaguilar/Unified-AI-Platform) | One `ChatModel` interface over OpenAI-compatible backends (OpenAI, LM Studio, vLLM…), with a router that does classified retries, jittered backoff, `Retry-After`, fallback and circuit breaking |
-| [**AI-Infrastructure-Platform**](https://github.com/adiacaguilar/AI-Infrastructure-Platform) | Admission control and deterministic best-fit placement of AI workloads across heterogeneous CPU/GPU nodes, with tenant quotas and a priority queue |
-| [**AI-Safety-Reliability-Framework**](https://github.com/adiacaguilar/AI-Safety-Reliability-Framework) | Evaluation harness: validated datasets, safety scorers, Wilson/bootstrap confidence intervals, and a regression gate that names the exact cases a change broke |
-| [**Embodied-AI-Simulation**](https://github.com/adiacaguilar/Embodied-AI-Simulation) | Reproducible grid-world simulator with actuation noise, guaranteed-solvable procedural maps, baseline agents and seeded evaluation |
+| [**Autonomous-Agent-Runtime**](https://github.com/adiacaguilar/Autonomous-Agent-Runtime) | Execution kernel for tool-using LLM agents: budgets enforced outside the model, validated tool arguments, an LLM policy verified live with a local model, auditable event log |
+| [**Unified-AI-Platform**](https://github.com/adiacaguilar/Unified-AI-Platform) | One `ChatModel` interface over OpenAI-compatible backends (OpenAI, LM Studio, vLLM…), with a router that does classified retries, backoff, fallback and circuit breaking, plus tool calling and an authenticated, rate-limited HTTP gateway |
+| [**AI-Infrastructure-Platform**](https://github.com/adiacaguilar/AI-Infrastructure-Platform) | Admission control and deterministic best-fit placement of AI workloads across heterogeneous CPU/GPU nodes, with tenant quotas, priority preemption and an authenticated multi-tenant control plane |
+| [**AI-Safety-Reliability-Framework**](https://github.com/adiacaguilar/AI-Safety-Reliability-Framework) | Evaluation harness: validated datasets, safety scorers, Wilson/bootstrap confidence intervals, a prompt-injection suite run against local models, and a significance-aware regression gate that names the exact cases a change broke |
+| [**Embodied-AI-Simulation**](https://github.com/adiacaguilar/Embodied-AI-Simulation) | Reproducible grid-world simulator with actuation noise, guaranteed-solvable maps, key/door tasks, partial observability, a Gymnasium adapter and seeded evaluation |
 
 ## Engineering approach
 
@@ -39,7 +43,7 @@ architecture that separates what is implemented from what is planned.
 
 ## Focus areas
 
-Safety-critical systems engineering · AI systems architecture · autonomous agents · model orchestration and routing · AI infrastructure and
+Functional safety & system safety · AI systems architecture · autonomous agents · model orchestration and routing · AI infrastructure and
 scheduling · evaluation and reliability engineering · distributed-systems failure handling ·
 technical leadership
 
