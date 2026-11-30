@@ -21,7 +21,7 @@ flowchart TB
         AIP["AI-Infrastructure-Platform<br/><code>ai_infra</code><br/>admission · placement · quotas"]
     end
 
-    AAR -. "policy calls models (planned)" .-> UAP
+    AAR -- "LLMPolicy via router_chat_fn (implemented)" --> UAP
     EAS -. "agents act in envs (planned)" .-> AAR
     ASR -. "evaluates targets (planned)" .-> UAP
     ASR -. "evaluates agent runs (planned)" .-> AAR
@@ -29,8 +29,11 @@ flowchart TB
     AIP -. "hosts model servers (planned)" .-> UAP
 ```
 
-**Today there are no code dependencies between the repositories.** Each depends only on Pydantic
-(and `httpx` for Unified-AI-Platform). This is deliberate (§4).
+**There are still no runtime dependencies between the repositories.** One integration is
+implemented: Autonomous-Agent-Runtime's `LLMPolicy` reaches models through Unified-AI-Platform via a
+duck-typed adapter (`router_chat_fn`), verified live with a local model. Unified-AI-Platform is
+only a *development* dependency of the runtime, pinned to the `v0.2.0` release tag and used by a
+cross-repo contract test. Every repo still installs and runs on its own (§4).
 
 ## 2. System boundaries
 
@@ -87,7 +90,7 @@ flowchart LR
 
 ## 6. Integration opportunities (ordered by value)
 
-1. **LLM policy for the agent runtime.** An `LLMPolicy` in AAR over UAP's `ChatModel`, emitting the existing JSON action format. This turns the runtime into a real agent with budgets and fault-tolerant model access.
+1. ~~**LLM policy for the agent runtime.**~~ Done in v0.2.0: `LLMPolicy` + `router_chat_fn`, with a cross-repo contract test and a live run on a local model.
 2. **Eval-gated model routing.** ASR evaluates each UAP route; `ai-assure gate` blocks config changes that regress quality.
 3. **Agent trajectory evaluation.** ASR scorers over AAR event logs (tool-error rates, budget exhaustion, forbidden content in outputs).
 4. **Embodied LLM agents.** An EAS ↔ AAR adapter exposing `step` as a tool, so the same budgets and event trail apply to embodied tasks.
