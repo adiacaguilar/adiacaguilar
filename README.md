@@ -10,8 +10,7 @@
 **AI Systems Architect & Engineering Leader**: autonomous agents, model orchestration, AI
 infrastructure and reliability engineering, grounded in safety-critical systems engineering.
 
-My background is **automotive functional and system safety**. I am a Functional Safety Manager at
-Sigma Embedded Engineering, working as System Safety Manager at Volvo Trucks. Before that I was a
+My background is **automotive functional and system safety**. I am working as a Global System Safety Manager at Volvo Groups TTI. Before that I was a
 System Safety Architect and Engineer at Volvo Cars, and I founded Diwö. In safety engineering, a
 system is acceptable only once its failure behaviour is understood, bounded and verified. I bring
 the same discipline to AI: I design systems around the properties that must hold however capable
