@@ -24,15 +24,16 @@ results.
 
 Five independently usable Python projects designed as layers of one AI platform
 ([how they fit together](PORTFOLIO_ARCHITECTURE.md)).
-All are pre-alpha, with strict typing, 100% branch-covered tests, CI on Python 3.12/3.13, CodeQL,
-and documented architecture that separates what is implemented from what is planned.
+All have strict typing, 100% branch-covered tests, CI on Python 3.12/3.13, CodeQL, and documented
+architecture that separates what is implemented from what is planned. The Safety & Reliability
+Framework is alpha (v0.4.0) with measured results; the others are pre-alpha.
 
 | Project | What it does |
 |---|---|
 | [**Autonomous-Agent-Runtime**](https://github.com/adiacaguilar/Autonomous-Agent-Runtime) | Execution kernel for tool-using LLM agents: budgets enforced outside the model, validated tool arguments, an LLM policy verified live with a local model, auditable event log |
 | [**Unified-AI-Platform**](https://github.com/adiacaguilar/Unified-AI-Platform) | One `ChatModel` interface over OpenAI-compatible backends (OpenAI, LM Studio, vLLM…), with a router that does classified retries, backoff, fallback and circuit breaking, plus tool calling and an authenticated, rate-limited HTTP gateway |
 | [**AI-Infrastructure-Platform**](https://github.com/adiacaguilar/AI-Infrastructure-Platform) | Admission control and deterministic best-fit placement of AI workloads across heterogeneous CPU/GPU nodes, with tenant quotas, priority preemption and an authenticated multi-tenant control plane |
-| [**AI-Safety-Reliability-Framework**](https://github.com/adiacaguilar/AI-Safety-Reliability-Framework) | Evaluation harness: validated datasets, safety scorers, Wilson/bootstrap confidence intervals, a prompt-injection suite run against local models, and a significance-aware regression gate that names the exact cases a change broke |
+| [**AI-Safety-Reliability-Framework**](https://github.com/adiacaguilar/AI-Safety-Reliability-Framework) | Evaluation harness: validated datasets, safety scorers, Wilson/bootstrap confidence intervals, a prompt-injection suite run against local models, and a significance-aware regression gate that names the exact cases a change broke. **Measured:** its refusal scorer agrees with 2,250 human labels at κ 0.77 (95% CI 0.75–0.80), and the gate falsely blocks under 2% of no-op changes vs 30–48% for "fail on any drop" ([benchmarks](https://github.com/adiacaguilar/AI-Safety-Reliability-Framework/tree/main/benchmarks)) |
 | [**Embodied-AI-Simulation**](https://github.com/adiacaguilar/Embodied-AI-Simulation) | Reproducible grid-world simulator with actuation noise, guaranteed-solvable maps, key/door tasks, partial observability, a Gymnasium adapter and seeded evaluation |
 
 ## Engineering approach
@@ -49,4 +50,6 @@ technical leadership
 
 ## Connect
 
-[LinkedIn](https://www.linkedin.com/in/adiac-aguilar-80a89610a/)
+[Website](https://adiac.diwotechnologies.com) · [LinkedIn](https://www.linkedin.com/in/adiacaguilar/) ·
+[Substack: Safe Intelligence](https://aernestoaguilar.substack.com/) · [YouTube](https://www.youtube.com/@AdiacAguilarG) ·
+[X](https://x.com/Adiac_Aguilar)
