@@ -17,7 +17,6 @@ the same discipline to AI: I design systems around the properties that must hold
 the model is, namely bounded execution, contained failures, measurable quality and reproducible
 results.
 
-**Education:** BSc Industrial Engineering, Universidad Americana (UAM).
 
 ## Projects
 
