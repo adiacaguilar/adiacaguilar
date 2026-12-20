@@ -34,6 +34,12 @@ Framework is alpha (v0.4.0) with measured results; the others are pre-alpha.
 | [**AI-Safety-Reliability-Framework**](https://github.com/adiacaguilar/AI-Safety-Reliability-Framework) | Evaluation harness: validated datasets, safety scorers, Wilson/bootstrap confidence intervals, a prompt-injection suite run against local models, and a significance-aware regression gate that names the exact cases a change broke. **Measured:** its refusal scorer agrees with 2,250 human labels at κ 0.77 (95% CI 0.75–0.80), and the gate falsely blocks under 2% of no-op changes vs 30–48% for "fail on any drop" ([benchmarks](https://github.com/adiacaguilar/AI-Safety-Reliability-Framework/tree/main/benchmarks)) |
 | [**Embodied-AI-Simulation**](https://github.com/adiacaguilar/Embodied-AI-Simulation) | Reproducible grid-world simulator with actuation noise, guaranteed-solvable maps, key/door tasks, partial observability, a Gymnasium adapter and seeded evaluation |
 
+### Tooling
+
+| Project | What it does |
+|---|---|
+| [**Agent_Monitor**](https://github.com/adiacaguilar/Agent_Monitor) | Live, read-only dashboard for the local AI stack on a Mac (LM Studio, Ollama, Claude Desktop/Code, MCP servers, your own pipelines). It groups processes by agent and applies rules that flag idle models holding memory, stalled or truncated model calls, orphaned MCP servers, unpinned `npx -y …@latest` packages and agents listening on all interfaces. Standard library only, DNS-rebinding-protected, tested on macOS and Linux CI (v1.0.0) |
+
 ## Engineering approach
 
 - **Safety properties live in the runtime, not the prompt.** Budgets, validation and failure containment are enforced in code and unit-tested.
